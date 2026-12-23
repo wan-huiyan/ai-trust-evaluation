@@ -10,7 +10,7 @@
       "name": "ai-trust-evaluation",
       "source": "./plugins/ai-trust-evaluation",
       "description": "Evaluate and design trust/accuracy frameworks for AI systems",
-      "version": "5.1.0"
+      "version": "5.1.1"
     }
   ]
 }

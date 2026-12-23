@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [5.1.1] - 2026-12-23
+
+- Retired.
+- Corrected four paper links and authors, the USENIX link and the dead bibliography link (see the table at the top of the README).
+- The "39-Issue Registry" holds 5 described problems and 8 one-line gaps; renamed to "issue list".
+- Correction to 5.0.0 below: the `references/` files it describes were never published.
+- Fixed the copy-install lines.
+
 ## [5.0.0] - 2026-03-25
 
 - **Progressive disclosure architecture** — SKILL.md is now a lean 216-line process document; knowledge base extracted to `references/` files loaded on-demand per phase

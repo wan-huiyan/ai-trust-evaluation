@@ -1,5 +1,21 @@
 # AI Trust Evaluation
 
+> [!NOTE]
+> **Retired. Several citations on this page were wrong.** For product advice, ask Claude directly and open the papers yourself. To build and check evals from your own logs (a different job), see [latitude-dev/eval-skills](https://github.com/latitude-dev/eval-skills): `/plugin marketplace add latitude-dev/eval-skills`, then `/plugin install eval-skills@latitude-dev-eval-skills`.
+>
+> What was wrong, checked on 2026-12-23. The links on this page are now fixed or removed.
+>
+> | Named as | Old link opened | Right source |
+> |---|---|---|
+> | Adaptive Decomposition | arXiv 2501.00085, "Machine Learning-Based Security Policy Analysis" | No paper of that name found. Nearest: [Decomposition Dilemmas](https://arxiv.org/abs/2411.02400) |
+> | Molecular Facts | arXiv 2406.20317, not found | [arXiv 2406.20079](https://arxiv.org/abs/2406.20079) |
+> | MAFC | arXiv 2305.13281, "LM vs LM: Detecting Factual Errors via Cross Examination" | [Dong and Ito, Scientific Reports 2026](https://doi.org/10.1038/s41598-026-41862-z) |
+> | TrustBC | arXiv 2404.13782, "The Characterization of Abstract Truth and its Factorization" | No paper of that name found. Nearest: [TrustScore](https://arxiv.org/abs/2402.12545), by Zheng et al. (not Kim et al.) |
+> | Fact-Saboteurs | USENIX page, not found | [Abdelnabi and Fritz, USENIX Security 2023](https://www.usenix.org/conference/usenixsecurity23/presentation/abdelnabi) |
+> | Research bibliography | a file that was never published | The reference list at the end of [SKILL.md](plugins/ai-trust-evaluation/SKILL.md) |
+>
+> The "39-Issue Registry" holds 5 described problems and 8 one-line gaps, not 39 issues. References in SKILL.md other than the links above and its arXiv numbers were not checked.
+
 [![GitHub release](https://img.shields.io/github/v/release/wan-huiyan/ai-trust-evaluation)](https://github.com/wan-huiyan/ai-trust-evaluation/releases) [![Claude Code](https://img.shields.io/badge/Claude_Code-skill-orange)](https://claude.com/claude-code) [![license](https://img.shields.io/github/license/wan-huiyan/ai-trust-evaluation)](LICENSE) [![last commit](https://img.shields.io/github/last-commit/wan-huiyan/ai-trust-evaluation)](https://github.com/wan-huiyan/ai-trust-evaluation/commits)
 
 Point this skill at your AI product and get a tailored trust roadmap — what to build, what to skip, and which failure modes will bite you.
@@ -17,7 +33,7 @@ Phase 1: Understand       → Asks 3-5 targeted questions (skipping what Phase 0
                             already answered) about your product, users, and
                             current trust mechanisms
 
-Phase 2: Diagnose         → Maps your situation against a 39-issue registry and
+Phase 2: Diagnose         → Maps your situation against an issue list and
                             17-strategy taxonomy. Identifies YOUR specific failure
                             modes, not generic ones.
 
@@ -75,7 +91,7 @@ Here's a real interaction showing how the skill adapts to a specific product (a 
 <details>
 <summary><b>Phase 2: Tailored Diagnosis</b> — maps YOUR situation to the issue registry</summary>
 
-> ### Your Top 5 Failure Modes (from the 39-issue registry)
+> ### Your Top 5 Failure Modes (from the issue list)
 >
 > 1. **Syndication inflation** (Critical) — Your web extraction pipeline pulls from
 >    news sites that syndicate press releases. "Confirmed by 5 sources" may really
@@ -132,7 +148,7 @@ Here's a real interaction showing how the skill adapts to a specific product (a 
 - **The Three Laws of Trust** — accountability, track record, simplicity (trust is relational, not just informational)
 - **The Inversion Principle** — detect when wrong (tractable) vs prove when right (unbounded)
 - **17-Strategy Taxonomy** across 3 layers: backend intelligence, trust UX, continuous calibration
-- **39-Issue Registry** of common pitfalls including source independence, circular sourcing, cognitive overload
+- **Issue list** of common pitfalls including source independence, circular sourcing, cognitive overload
 - **Failure Mode Analysis** — the most dangerous failure is when false claims get the highest confidence scores
 - **Persona-Based Design** — executive (one score), consultant (exportable proof), analyst (full transparency)
 
@@ -140,14 +156,14 @@ Here's a real interaction showing how the skill adapts to a specific product (a 
 
 An 8-step pipeline grounded in 25+ academic papers:
 
-1. **Claim Decomposition** — break outputs into atomic, verifiable claims ([FActScore](https://arxiv.org/abs/2305.14251), [Molecular Facts](https://arxiv.org/abs/2406.20317), [Adaptive Decomposition](https://arxiv.org/abs/2501.00085))
+1. **Claim Decomposition** — break outputs into atomic, verifiable claims ([FActScore](https://arxiv.org/abs/2305.14251), [Molecular Facts](https://arxiv.org/abs/2406.20079), [Decomposition Dilemmas](https://arxiv.org/abs/2411.02400))
 2. **Per-Claim Verification** — search-augmented fact-checking for each claim ([SAFE pipeline](https://arxiv.org/abs/2403.18802) from Google DeepMind)
 3. **Fast-Pass Hallucination Detection** — lightweight first-pass filtering using [HHEM](https://huggingface.co/vectara/hallucination_evaluation_model) (Vectara) or [Lynx](https://arxiv.org/abs/2407.08488) (Patronus AI). Use [DeepEval](https://github.com/confident-ai/deepeval) or [RAGAS](https://github.com/explodinggradients/ragas) for scored evaluation with reasoning.
-4. **Source Independence Detection** — near-duplicate clustering + citation graph analysis to avoid counting syndicated content as corroboration ([MAFC](https://arxiv.org/abs/2305.13281))
+4. **Source Independence Detection** — near-duplicate clustering + citation graph analysis to avoid counting syndicated content as corroboration ([MAFC](https://doi.org/10.1038/s41598-026-41862-z))
 5. **Corroboration Scoring** — credibility-weighted aggregation across truly independent sources
 6. **Uncertainty Quantification** — semantic entropy to detect hallucinations without ground truth ([Semantic Entropy](https://www.nature.com/articles/s41586-024-07421-0), Nature 2024)
-7. **Behavioral Consistency** — reference-free trust signal via multi-run stability ([TrustBC](https://arxiv.org/abs/2404.13782))
-8. **Adversarial Robustness** — defend against the [Fact-Saboteurs](https://www.usenix.org/conference/usenixsecurity23/presentation/bao) taxonomy of attacks (USENIX Security 2023)
+7. **Behavioral Consistency** — reference-free trust signal via multi-run stability ([TrustScore](https://arxiv.org/abs/2402.12545))
+8. **Adversarial Robustness** — defend against the [Fact-Saboteurs](https://www.usenix.org/conference/usenixsecurity23/presentation/abdelnabi) taxonomy of attacks (USENIX Security 2023)
 
 ### Open-Source Tools Referenced
 
@@ -174,9 +190,10 @@ An 8-step pipeline grounded in 25+ academic papers:
 /plugin install ai-trust-evaluation@wan-huiyan-ai-trust-evaluation
 ```
 
-**Option 2: Git clone**
+**Option 2: Copy install**
 ```bash
-git clone https://github.com/wan-huiyan/ai-trust-evaluation.git ~/.claude/skills/ai-trust-evaluation
+git clone --depth 1 https://github.com/wan-huiyan/ai-trust-evaluation.git /tmp/ai-trust-evaluation
+mkdir -p ~/.claude/skills && cp -R /tmp/ai-trust-evaluation/plugins/ai-trust-evaluation ~/.claude/skills/ai-trust-evaluation
 ```
 
 **Verify installation:** Ask Claude Code a trust-related question like *"how do we make users trust our AI outputs?"* — the skill should activate automatically and begin with Phase 0 auto-detection.
@@ -199,7 +216,8 @@ npx skills add wan-huiyan/ai-trust-evaluation --global
 
 **Option 3: Manual global install**
 ```bash
-git clone https://github.com/wan-huiyan/ai-trust-evaluation.git ~/.cursor/skills/ai-trust-evaluation
+git clone --depth 1 https://github.com/wan-huiyan/ai-trust-evaluation.git /tmp/ai-trust-evaluation
+mkdir -p ~/.cursor/skills && cp -R /tmp/ai-trust-evaluation/plugins/ai-trust-evaluation ~/.cursor/skills/ai-trust-evaluation
 ```
 
 ## Limitations
@@ -214,7 +232,7 @@ Contributions welcome, especially around keeping research references current. Pl
 
 ## Origin
 
-This skill was built through a structured brainstorming session + 5-agent adversarial review panel using the [Agent Review Panel](https://github.com/wan-huiyan/agent-review-panel) skill. Enhanced through deep research across 25+ academic papers and competitive analysis of 15 existing tools. See the [full research bibliography](skills/ai-trust-evaluation/references/tools-and-papers.md) for citations.
+This skill was built through a structured brainstorming session + 5-agent adversarial review panel using the [Agent Review Panel](https://github.com/wan-huiyan/agent-review-panel) skill. Enhanced through deep research across 25+ academic papers and competitive analysis of 15 existing tools. The reference list is at the end of [SKILL.md](plugins/ai-trust-evaluation/SKILL.md).
 
 ## Version History
 
