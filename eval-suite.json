@@ -92,7 +92,7 @@
       "prompt": "What are the common pitfalls when building trust in AI systems? I want a systematic checklist.",
       "should_trigger": true,
       "category": "positive",
-      "notes": "References the 39-issue registry of common pitfalls"
+      "notes": "References the list of common pitfalls"
     },
     {
       "id": "pos-14",

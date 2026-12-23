@@ -17,13 +17,13 @@ description: |
   "we need to verify accuracy", "are these citations reliable?", or "the AI is hallucinating".
   Covers: the trust taxonomy (relational vs informational), the inversion principle,
   source independence detection, failure mode analysis, persona-based trust UX,
-  the 39-issue registry of common pitfalls, and research-backed implementation
+  a list of common pitfalls, and research-backed implementation
   techniques from FActScore, SAFE, Semantic Entropy, RAGAS v0.4+, DeepEval, HHEM,
   Lynx, RefChecker, ChainPoll, and HELM. Not for: internal knowledge base RAG with
   controlled corpora (use standard RAG evaluation), bias auditing, or general ML model
   evaluation (precision/recall/F1).
 author: wan-huiyan
-version: 5.0.0
+version: 5.1.1
 date: 2026-03-24
 dependencies:
   required: [WebSearch, WebFetch, Read, Write]
@@ -136,7 +136,7 @@ answer is already clear from context or Phase 0 auto-detection.
 
 Based on Phase 1 answers, produce a **Trust Diagnosis** covering:
 
-1. **Applicable failure modes** — scan the 39-Issue Registry below and list only the
+1. **Applicable failure modes** — scan the issue list below and list only the
    issues relevant to this product. For each, explain WHY it applies to their situation
    specifically.
 
@@ -335,7 +335,7 @@ coverage probabilities (QA-Calibration, ICLR 2025).
 
 #### Step 6: Behavioral Consistency Check (Reference-Free)
 
-**TrustBC** (Kim et al., 2024): Generate multi-choice distractors from the LLM's own
+**TrustBC** (Zheng et al., 2024, the TrustScore paper): Generate multi-choice distractors from the LLM's own
 response, re-query whether it selects its original answer. Low consistency = low trust.
 This is a cheap, reference-free signal that doesn't require external knowledge.
 
@@ -388,7 +388,7 @@ evidence passages (AdvERSEM, *SEM 2025).
 | 16 | User Correction Feedback | Let users flag/correct claims | Confirmation bias; <2% adoption without incentives |
 | 17 | Sampling Audits | Human analyst verification | Often an afterthought; should be backbone, not footnote |
 
-### Critical Failure Modes (The "39-Issue Registry")
+### Critical Failure Modes (the issue list)
 
 #### The Most Dangerous Failure: "Success"
 
@@ -511,7 +511,7 @@ Route outputs through tiers based on stakes: low-stakes content stops at Tier 1-
 - Semantic Entropy Probes — Kossen et al., ICLR 2025 (cheap single-pass uncertainty)
 - RAGAS — Shahul Es et al., EACL 2024 (RAG faithfulness metric)
 - TrustLLM — Huang et al., ICML 2024 (6-dimension trustworthiness benchmark)
-- TrustScore/TrustBC — Kim et al., 2024 (behavioral consistency for reference-free trust)
+- TrustScore/TrustBC — Zheng et al., 2024 (behavioral consistency for reference-free trust)
 - Molecular Facts — Kamoi et al., 2024 (decontextualized atomic claims)
 - MAFC — Scientific Reports 2026 (credibility-weighted multi-agent fact-checking)
 - DelphiAgent — Information Processing & Management 2025 (cognition/decision split)
